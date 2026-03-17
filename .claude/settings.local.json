@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(npm create:*)",
+      "Bash(cp -r /c/Users/NateCarlson/Documents/GitHub/deck-estimator-temp/* /c/Users/NateCarlson/Documents/GitHub/DeckEstimator/)",
+      "Bash(cp /c/Users/NateCarlson/Documents/GitHub/deck-estimator-temp/.gitignore /c/Users/NateCarlson/Documents/GitHub/DeckEstimator/)",
+      "Bash(cp /c/Users/NateCarlson/Documents/GitHub/deck-estimator-temp/.eslintrc.cjs /c/Users/NateCarlson/Documents/GitHub/DeckEstimator/)",
+      "Bash(rm -rf /c/Users/NateCarlson/Documents/GitHub/deck-estimator-temp)",
+      "Bash(npm install:*)",
+      "Bash(npm info:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm ls:*)",
+      "Bash(ls node_modules/react-map-gl/dist/*.d.ts)",
+      "Bash(npm run:*)",
+      "Bash(wc -l docs/*.md)",
+      "Bash(winget install:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

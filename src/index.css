@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "mapbox-gl/dist/mapbox-gl.css";
+@import "@mapbox/mapbox-gl-draw/dist/mapbox-gl-draw.css";
+
+@theme {
+  --color-primary: var(--tenant-primary, #2563eb);
+  --color-primary-hover: var(--tenant-primary-hover, #1d4ed8);
+  --color-accent: var(--tenant-accent, #f59e0b);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

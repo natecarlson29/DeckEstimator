@@ -1,0 +1,28 @@
+{
+  "slug": "acme-decks",
+  "companyName": "Acme Decks",
+  "logo": "/tenants/acme-decks-logo.svg",
+  "theme": {
+    "primaryColor": "#2563eb",
+    "accentColor": "#f59e0b"
+  },
+  "emailRecipient": "quotes@acmedecks.com",
+  "materials": [
+    { "id": "composite-trex", "label": "Trex Composite", "category": "composite" },
+    { "id": "composite-timbertech", "label": "TimberTech Composite", "category": "composite" },
+    { "id": "pressure-treated", "label": "Pressure-Treated Pine", "category": "wood" },
+    { "id": "cedar", "label": "Western Red Cedar", "category": "wood" }
+  ],
+  "railings": [
+    { "id": "aluminum", "label": "Aluminum Balusters" },
+    { "id": "cable", "label": "Cable Railing" },
+    { "id": "glass", "label": "Glass Panels" },
+    { "id": "none", "label": "No Railing" }
+  ],
+  "deckHeights": [
+    { "id": "ground", "label": "Ground Level (0-2 ft)" },
+    { "id": "low", "label": "Low (2-4 ft)" },
+    { "id": "medium", "label": "Medium (4-8 ft)" },
+    { "id": "high", "label": "High (8+ ft)" }
+  ]
+}
