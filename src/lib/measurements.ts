@@ -33,7 +33,7 @@ export function calcMeasurements(polygon: Feature<Polygon>): DeckMeasurements {
  * `coords` are the vertices placed so far (from draw.getAll()),
  * `cursorPos` is the current mouse position.
  */
-export function calcLiveEdges(coords: Position[], cursorPos: [number, number]): LiveEdge[] {
+export function calcLiveEdges(coords: Position[], cursorPos: [number, number] | null): LiveEdge[] {
   const edges: LiveEdge[] = []
 
   // Measure edges between placed vertices (skip the closing duplicate if present)
@@ -54,7 +54,7 @@ export function calcLiveEdges(coords: Position[], cursorPos: [number, number]): 
   }
 
   // Measure live edge from last placed vertex to cursor
-  if (uniqueCoords.length >= 1) {
+  if (cursorPos && uniqueCoords.length >= 1) {
     const lastVertex = uniqueCoords[uniqueCoords.length - 1]
     const from = point(lastVertex)
     const to = point(cursorPos)

@@ -7,7 +7,7 @@ interface AddressSearchProps {
   initialValue?: string
 }
 
-export function AddressSearch({ onSelect, initialValue = '' }: AddressSearchProps) {
+export function AddressSearch({ onSelect, initialValue = '6100 pine kno' }: AddressSearchProps) {
   const [query, setQuery] = useState(initialValue)
   const [open, setOpen] = useState(false)
   const { results, loading, search, clear } = useGeocoder()

@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { useEstimator } from '../../context/EstimatorContext'
 import { ContactStep } from './ContactStep'
 import { AddressStep } from './AddressStep'
@@ -7,6 +8,9 @@ import { ReviewStep } from './ReviewStep'
 
 export function Wizard() {
   const { state } = useEstimator()
+  // Track whether DrawStep has been visited so we mount it once and keep it alive
+  const drawVisitedRef = useRef(false)
+  if (state.currentStep >= 3) drawVisitedRef.current = true
 
   if (state.submitted) {
     return (
@@ -22,16 +26,29 @@ export function Wizard() {
     )
   }
 
-  switch (state.currentStep) {
-    case 1:
-      return <ContactStep />
-    case 2:
-      return <AddressStep />
-    case 3:
-      return <DrawStep />
-    case 4:
-      return <OptionsStep />
-    case 5:
-      return <ReviewStep />
-  }
+  const activeStep = (() => {
+    switch (state.currentStep) {
+      case 1: return <ContactStep />
+      case 2: return <AddressStep />
+      case 4: return <OptionsStep />
+      case 5: return <ReviewStep />
+      default: return null
+    }
+  })()
+
+  return (
+    <>
+      {/* Render non-draw steps normally */}
+      {state.currentStep !== 3 && activeStep}
+
+      {/* Keep DrawStep mounted (but hidden) once visited so the map/polygon persist */}
+      {drawVisitedRef.current && (
+        <div
+          className={`flex-1 flex flex-col min-h-0 ${state.currentStep === 3 ? '' : 'hidden'}`}
+        >
+          <DrawStep />
+        </div>
+      )}
+    </>
+  )
 }
