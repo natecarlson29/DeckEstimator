@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="8" fill="#F3F0EA"/>
+  <!-- Pressure treated pine boards - yellowish -->
+  <rect x="15" y="35" width="90" height="10" rx="2" fill="#C4A96A"/>
+  <rect x="15" y="48" width="90" height="10" rx="2" fill="#D1B878"/>
+  <rect x="15" y="61" width="90" height="10" rx="2" fill="#C4A96A"/>
+  <rect x="15" y="74" width="90" height="10" rx="2" fill="#D1B878"/>
+  <!-- Visible wood grain / knots -->
+  <ellipse cx="45" cy="40" rx="4" ry="2" fill="#B09858" opacity="0.5"/>
+  <line x1="20" y1="37" x2="90" y2="37" stroke="#B09858" stroke-width="0.5" opacity="0.3"/>
+  <ellipse cx="75" cy="66" rx="3" ry="2" fill="#B09858" opacity="0.5"/>
+  <line x1="20" y1="53" x2="100" y2="53" stroke="#B09858" stroke-width="0.5" opacity="0.3"/>
+  <line x1="25" y1="77" x2="95" y2="77" stroke="#B09858" stroke-width="0.5" opacity="0.3"/>
+</svg>

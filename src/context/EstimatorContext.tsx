@@ -8,7 +8,8 @@ const initialState: WizardState = {
   address: null,
   polygon: null,
   measurements: null,
-  options: { material: '', railing: '', deckHeight: '' },
+  options: { material: '', railing: '', deckHeight: '', stairs: false },
+  mapViewState: null,
   submitting: false,
   submitted: false,
   error: null,
@@ -21,13 +22,11 @@ function wizardReducer(state: WizardState, action: WizardAction): WizardState {
     case 'SET_ADDRESS':
       return { ...state, address: action.payload }
     case 'SET_POLYGON':
-      return {
-        ...state,
-        polygon: action.payload.polygon,
-        measurements: action.payload.measurements,
-      }
+      return { ...state, polygon: action.payload.polygon, measurements: action.payload.measurements }
     case 'SET_OPTIONS':
       return { ...state, options: action.payload }
+    case 'SET_MAP_VIEW':
+      return { ...state, mapViewState: action.payload }
     case 'NEXT_STEP':
       return { ...state, currentStep: Math.min(state.currentStep + 1, 5) as WizardStep }
     case 'PREV_STEP':
@@ -49,15 +48,8 @@ interface EstimatorContextValue {
 
 const EstimatorContext = createContext<EstimatorContextValue | null>(null)
 
-export function EstimatorProvider({
-  tenant,
-  children,
-}: {
-  tenant: TenantConfig
-  children: ReactNode
-}) {
+export function EstimatorProvider({ tenant, children }: { tenant: TenantConfig; children: ReactNode }) {
   const [state, dispatch] = useReducer(wizardReducer, initialState)
-
   return (
     <EstimatorContext.Provider value={{ state, dispatch, tenant }}>
       {children}

@@ -1,8 +1,8 @@
 import { useCallback, useState, useRef, useEffect } from 'react'
 import Map, { useMap } from 'react-map-gl/mapbox'
+import MapboxDraw from '@mapbox/mapbox-gl-draw'
 import { useEstimator } from '../../context/EstimatorContext'
 import { DrawControl } from '../map/DrawControl'
-import type { DrawControlHandle } from '../map/DrawControl'
 import { MeasurementOverlay } from '../map/MeasurementOverlay'
 import { Button } from '../ui/Button'
 import { calcMeasurements, calcLiveEdges } from '../../lib/measurements'
@@ -124,7 +124,7 @@ export function DrawStep() {
   const [isDrawing, setIsDrawing] = useState(true)
   const [resetKey, setResetKey] = useState(0)
   const [vertexCount, setVertexCount] = useState(0)
-  const drawControlRef = useRef<DrawControlHandle>(null)
+  const drawInstanceRef = useRef<MapboxDraw | null>(null)
 
   const handleDrawEvent = useCallback(
     (evt: { features: object[] }) => {
@@ -160,15 +160,41 @@ export function DrawStep() {
   }, [])
 
   const handleFinish = useCallback(() => {
-    drawControlRef.current?.finishDrawing()
-  }, [])
+    const draw = drawInstanceRef.current
+    if (!draw) return
+    const fc = draw.getAll()
+    if (!fc.features.length) return
+    const feature = fc.features[0] as Feature<Polygon>
+    const coords = feature.geometry?.coordinates?.[0]
+    if (!coords) return
+    const unique =
+      coords.length > 1 &&
+      coords[0][0] === coords[coords.length - 1][0] &&
+      coords[0][1] === coords[coords.length - 1][1]
+        ? coords.slice(0, -1)
+        : coords
+    if (unique.length < 3) return
+    draw.changeMode('simple_select')
+    const finalFc = draw.getAll()
+    if (finalFc.features.length > 0) {
+      handleDrawEvent({ features: [finalFc.features[0]] })
+    }
+  }, [handleDrawEvent])
 
   const handleClear = useCallback(() => {
-    drawControlRef.current?.clearDrawing()
+    const draw = drawInstanceRef.current
+    if (draw) {
+      draw.deleteAll()
+      draw.changeMode('draw_polygon')
+    }
     handleDelete()
   }, [handleDelete])
 
-  const center = state.address?.coordinates ?? [-98.5, 39.8]
+  const mapView = state.mapViewState ?? {
+    longitude: state.address?.coordinates[0] ?? -98.5,
+    latitude: state.address?.coordinates[1] ?? 39.8,
+    zoom: 20,
+  }
   const canFinish = isDrawing && vertexCount >= 3
   const isComplete = !!state.polygon
 
@@ -186,17 +212,13 @@ export function DrawStep() {
 
       <div className="flex-1 relative min-h-0">
         <Map
-          initialViewState={{
-            longitude: center[0],
-            latitude: center[1],
-            zoom: 20,
-          }}
+          initialViewState={mapView}
           mapboxAccessToken={MAPBOX_TOKEN}
           mapStyle="mapbox://styles/mapbox/satellite-streets-v12"
           style={{ width: '100%', height: '100%' }}
         >
           <DrawControl
-            ref={drawControlRef}
+            drawInstanceRef={drawInstanceRef}
             onCreate={handleDrawEvent}
             onUpdate={handleDrawEvent}
             onDelete={handleDelete}
@@ -213,8 +235,8 @@ export function DrawStep() {
           />
         </Map>
 
-        {/* Map overlay buttons */}
-        <div className="absolute top-3 left-3 flex flex-col gap-2">
+        {/* Map overlay buttons — z-10 ensures above mapbox GL's internal z-indexed controls */}
+        <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
           {canFinish && (
             <button
               onClick={handleFinish}
@@ -234,7 +256,7 @@ export function DrawStep() {
         </div>
 
         {state.measurements && (
-          <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur rounded-lg p-3 shadow-lg">
+          <div className="absolute bottom-[33px] left-4 z-10 bg-white/90 backdrop-blur rounded-lg p-3 shadow-lg">
             <p className="text-sm font-medium text-gray-900">
               Total Area: {state.measurements.areaSqFt.toLocaleString()} sq ft
             </p>

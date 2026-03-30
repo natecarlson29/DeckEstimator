@@ -1,0 +1,49 @@
+{
+  "slug": "pride",
+  "companyName": "Pride Deck Builders",
+  "logo": "/tenants/pride-logo.svg",
+  "theme": {
+    "primaryColor": "#059669",
+    "accentColor": "#d946ef"
+  },
+  "emailRecipient": "quotes@pridedecks.com",
+  "materials": [
+    { "id": "composite-trex", "label": "Trex Select", "category": "composite", "image": "/tenants/pride/materials/composite-trex.svg" },
+    { "id": "composite-azek", "label": "Azek Vintage", "category": "composite", "image": "/tenants/pride/materials/composite-azek.svg" },
+    { "id": "cedar", "label": "Red Cedar", "category": "wood", "image": "/tenants/pride/materials/cedar.svg" },
+    { "id": "ipe", "label": "Ipe Hardwood", "category": "wood", "image": "/tenants/pride/materials/ipe.svg" }
+  ],
+  "railings": [
+    { "id": "wood", "label": "Wood Railing", "image": "/tenants/pride/railings/wood.svg" },
+    { "id": "composite", "label": "Composite Railing", "image": "/tenants/pride/railings/composite.svg" },
+    { "id": "metal", "label": "Metal Railing", "image": "/tenants/pride/railings/metal.svg" },
+    { "id": "none", "label": "No Railing", "image": "/tenants/pride/railings/none.svg" }
+  ],
+  "deckHeights": [
+    { "id": "ground", "label": "Ground Level (0-2 ft)" },
+    { "id": "low", "label": "Low (2-4 ft)" },
+    { "id": "medium", "label": "Medium (4-8 ft)" },
+    { "id": "high", "label": "High (8+ ft)" }
+  ],
+  "pricing": {
+    "spreadPercent": 15,
+    "materials": {
+      "composite-trex": { "perSqFt": 32 },
+      "composite-azek": { "perSqFt": 42 },
+      "cedar":          { "perSqFt": 22 },
+      "ipe":            { "perSqFt": 55 }
+    },
+    "railings": {
+      "wood":      { "perLinFt": 40 },
+      "composite": { "perLinFt": 65 },
+      "metal":     { "perLinFt": 80 },
+      "none":      { "perLinFt": 0 }
+    },
+    "deckHeights": {
+      "ground": { "multiplier": 1.00, "stairsFlat": 600 },
+      "low":    { "multiplier": 1.12, "stairsFlat": 1000 },
+      "medium": { "multiplier": 1.30, "stairsFlat": 1800 },
+      "high":   { "multiplier": 1.50, "stairsFlat": 2500 }
+    }
+  }
+}

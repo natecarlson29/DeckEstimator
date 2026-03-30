@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="8" fill="#F3F0EA"/>
+  <!-- Top rail -->
+  <rect x="15" y="30" width="90" height="5" rx="1" fill="#6B7280"/>
+  <!-- Bottom rail -->
+  <rect x="15" y="85" width="90" height="5" rx="1" fill="#6B7280"/>
+  <!-- Vertical balusters -->
+  <rect x="22" y="35" width="3" height="50" rx="1" fill="#9CA3AF"/>
+  <rect x="35" y="35" width="3" height="50" rx="1" fill="#9CA3AF"/>
+  <rect x="48" y="35" width="3" height="50" rx="1" fill="#9CA3AF"/>
+  <rect x="61" y="35" width="3" height="50" rx="1" fill="#9CA3AF"/>
+  <rect x="74" y="35" width="3" height="50" rx="1" fill="#9CA3AF"/>
+  <rect x="87" y="35" width="3" height="50" rx="1" fill="#9CA3AF"/>
+  <!-- Post caps -->
+  <rect x="12" y="26" width="10" height="4" rx="1" fill="#4B5563"/>
+  <rect x="98" y="26" width="10" height="4" rx="1" fill="#4B5563"/>
+</svg>

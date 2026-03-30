@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="8" fill="#F3F0EA"/>
+  <!-- Cedar boards - reddish tone -->
+  <rect x="15" y="35" width="90" height="10" rx="2" fill="#A0522D"/>
+  <rect x="15" y="48" width="90" height="10" rx="2" fill="#B5683B"/>
+  <rect x="15" y="61" width="90" height="10" rx="2" fill="#A0522D"/>
+  <rect x="15" y="74" width="90" height="10" rx="2" fill="#B5683B"/>
+  <!-- Tight grain lines -->
+  <line x1="18" y1="37" x2="102" y2="37" stroke="#8B4513" stroke-width="0.4" opacity="0.3"/>
+  <line x1="18" y1="39" x2="102" y2="39" stroke="#8B4513" stroke-width="0.4" opacity="0.25"/>
+  <line x1="18" y1="50" x2="102" y2="50" stroke="#8B4513" stroke-width="0.4" opacity="0.3"/>
+  <line x1="18" y1="63" x2="102" y2="63" stroke="#8B4513" stroke-width="0.4" opacity="0.3"/>
+  <line x1="18" y1="76" x2="102" y2="76" stroke="#8B4513" stroke-width="0.4" opacity="0.3"/>
+</svg>

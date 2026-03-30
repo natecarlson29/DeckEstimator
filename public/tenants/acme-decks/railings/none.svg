@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="8" fill="#F3F0EA"/>
+  <!-- Deck surface from side view -->
+  <rect x="15" y="65" width="90" height="8" rx="2" fill="#A0896C"/>
+  <!-- Deck boards top view -->
+  <rect x="15" y="58" width="90" height="7" rx="1" fill="#B8A08A"/>
+  <!-- Support posts -->
+  <rect x="20" y="73" width="5" height="20" fill="#8B7355"/>
+  <rect x="55" y="73" width="5" height="20" fill="#8B7355"/>
+  <rect x="90" y="73" width="5" height="20" fill="#8B7355"/>
+  <!-- "No railing" indicator - dashed line where railing would be -->
+  <line x1="15" y1="45" x2="105" y2="45" stroke="#D1D5DB" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <!-- X marks -->
+  <line x1="55" y1="38" x2="65" y2="52" stroke="#D1D5DB" stroke-width="1.5"/>
+  <line x1="65" y1="38" x2="55" y2="52" stroke="#D1D5DB" stroke-width="1.5"/>
+</svg>

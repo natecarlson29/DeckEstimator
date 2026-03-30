@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="8" fill="#F3F0EA"/>
+  <!-- Posts -->
+  <rect x="15" y="26" width="5" height="68" rx="1" fill="#6B7280"/>
+  <rect x="100" y="26" width="5" height="68" rx="1" fill="#6B7280"/>
+  <!-- Top rail -->
+  <rect x="15" y="26" width="90" height="4" rx="1" fill="#4B5563"/>
+  <!-- Glass panel -->
+  <rect x="22" y="32" width="76" height="58" rx="2" fill="#BFDBFE" opacity="0.4"/>
+  <rect x="22" y="32" width="76" height="58" rx="2" stroke="#93C5FD" stroke-width="1"/>
+  <!-- Reflection highlights -->
+  <line x1="30" y1="36" x2="38" y2="84" stroke="white" stroke-width="1.5" opacity="0.5"/>
+  <line x1="36" y1="36" x2="44" y2="84" stroke="white" stroke-width="0.8" opacity="0.3"/>
+  <!-- Post caps -->
+  <rect x="12" y="22" width="11" height="4" rx="1" fill="#4B5563"/>
+  <rect x="97" y="22" width="11" height="4" rx="1" fill="#4B5563"/>
+</svg>

@@ -20,7 +20,10 @@
       "Bash(git commit:*)",
       "Bash(git branch:*)",
       "Bash(git remote:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(tr '{' '\\\\n')",
+      "Bash(node -e \":*)",
+      "Bash(ls -la \"c:\\\\Users\\\\ncarl\\\\Documents\\\\DeckEstimator\\\\public\\\\tenants\"\" 2>/dev/null || echo \"Directory does not exist \")"
     ]
   }
 }

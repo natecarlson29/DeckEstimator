@@ -88,6 +88,41 @@ const tenantEmails: Record<string, string> = {
 
 This must match the `slug` and `emailRecipient` from the tenant config.
 
+## Step 4b: Add Pricing (Optional)
+
+Add a `pricing` block to the tenant JSON to enable price estimates on the review page. See `docs/pricing.md` for the full formula and field reference.
+
+```json
+"pricing": {
+  "spreadPercent": 20,
+  "materials": {
+    "composite-trex": { "perSqFt": 38 }
+  },
+  "railings": {
+    "aluminum": { "perLinFt": 55 }
+  },
+  "deckHeights": {
+    "ground": { "multiplier": 1.00, "stairsFlat": 800 }
+  }
+}
+```
+
+Every material, railing, and height ID in the arrays above must have a matching entry in the pricing record. If pricing is omitted entirely, the review page simply won't show a price range.
+
+You can also configure pricing via the **Admin Portal** at `/admin/{slug}/` — use the Materials, Railings, Heights, and Pricing tabs.
+
+## Step 4c: Edit Config via Admin Portal (Alternative to Manual Editing)
+
+Instead of editing JSON files by hand, you can use the admin portal:
+
+1. Start the dev server: `npm run dev`
+2. Navigate to `http://localhost:5174/DeckEstimator/admin/`
+3. Click the tenant card to open the editor
+4. Use the tabs to edit branding, materials, railings, heights, and pricing
+5. Click **Save Changes** — this writes directly to the JSON file on disk
+
+Changes are immediately reflected in the estimator via Vite hot reload.
+
 ## Step 5: Build and Deploy
 
 ```bash
@@ -117,7 +152,9 @@ Verify:
 | File | Action |
 |------|--------|
 | `public/tenants/{slug}-logo.png` | Add logo image |
-| `src/config/tenants/{slug}.json` | Create tenant config |
+| `public/tenants/{slug}/materials/` | Add material images (optional, placeholder shown if missing) |
+| `public/tenants/{slug}/railings/` | Add railing images (optional, placeholder shown if missing) |
+| `src/config/tenants/{slug}.json` | Create tenant config (or edit via admin at `/admin/{slug}`) |
 | `api/submit/index.ts` | Add entry to `tenantEmails` map |
 
 ## How the URL Routing Works

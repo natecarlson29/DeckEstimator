@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="8" fill="#F3F0EA"/>
+  <!-- Posts -->
+  <rect x="15" y="26" width="6" height="68" rx="1" fill="#6B7280"/>
+  <rect x="99" y="26" width="6" height="68" rx="1" fill="#6B7280"/>
+  <!-- Top rail -->
+  <rect x="15" y="26" width="90" height="5" rx="1" fill="#4B5563"/>
+  <!-- Horizontal cables -->
+  <line x1="21" y1="40" x2="99" y2="40" stroke="#9CA3AF" stroke-width="1.5"/>
+  <line x1="21" y1="48" x2="99" y2="48" stroke="#9CA3AF" stroke-width="1.5"/>
+  <line x1="21" y1="56" x2="99" y2="56" stroke="#9CA3AF" stroke-width="1.5"/>
+  <line x1="21" y1="64" x2="99" y2="64" stroke="#9CA3AF" stroke-width="1.5"/>
+  <line x1="21" y1="72" x2="99" y2="72" stroke="#9CA3AF" stroke-width="1.5"/>
+  <line x1="21" y1="80" x2="99" y2="80" stroke="#9CA3AF" stroke-width="1.5"/>
+  <!-- Post caps -->
+  <rect x="12" y="22" width="12" height="4" rx="1" fill="#4B5563"/>
+  <rect x="96" y="22" width="12" height="4" rx="1" fill="#4B5563"/>
+</svg>

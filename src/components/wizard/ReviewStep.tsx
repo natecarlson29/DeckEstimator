@@ -1,6 +1,7 @@
 import { useEstimator } from '../../context/EstimatorContext'
 import { Button } from '../ui/Button'
 import { submitEstimate } from '../../lib/submitEstimate'
+import { calculatePriceRange } from '../../lib/pricing'
 
 export function ReviewStep() {
   const { state, dispatch, tenant } = useEstimator()
@@ -8,6 +9,10 @@ export function ReviewStep() {
   const materialLabel = tenant.materials.find((m) => m.id === state.options.material)?.label
   const railingLabel = tenant.railings.find((r) => r.id === state.options.railing)?.label
   const heightLabel = tenant.deckHeights.find((h) => h.id === state.options.deckHeight)?.label
+
+  const priceRange = state.measurements
+    ? calculatePriceRange(tenant.pricing, state.measurements, state.options)
+    : null
 
   const handleSubmit = async () => {
     if (!state.address || !state.polygon || !state.measurements) return
@@ -73,9 +78,22 @@ export function ReviewStep() {
               <p className="text-gray-900">Material: {materialLabel}</p>
               <p className="text-gray-900">Railing: {railingLabel}</p>
               <p className="text-gray-900">Height: {heightLabel}</p>
+              <p className="text-gray-900">Stairs: {state.options.stairs ? 'Yes' : 'No'}</p>
             </div>
           </div>
         </div>
+
+        {priceRange && (
+          <div className="bg-primary/5 border border-primary/20 rounded-lg p-5 text-center">
+            <h3 className="text-sm font-medium text-gray-500 mb-1">Estimated Cost</h3>
+            <p className="text-3xl font-bold text-gray-900">
+              ${priceRange.low.toLocaleString()} &ndash; ${priceRange.high.toLocaleString()}
+            </p>
+            <p className="text-xs text-gray-500 mt-2">
+              This is an approximate range. Final pricing may vary based on site conditions and materials.
+            </p>
+          </div>
+        )}
 
         {state.error && (
           <div className="bg-red-50 border border-red-200 rounded-lg p-3">

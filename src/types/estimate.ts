@@ -20,6 +20,7 @@ export interface DeckOptions {
   material: string
   railing: string
   deckHeight: string
+  stairs: boolean
 }
 
 export interface EstimateData {

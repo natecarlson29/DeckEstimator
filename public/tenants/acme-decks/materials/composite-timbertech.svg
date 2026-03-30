@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="8" fill="#F3F0EA"/>
+  <!-- Composite deck boards - darker tone -->
+  <rect x="15" y="35" width="90" height="10" rx="2" fill="#6B4F3A"/>
+  <rect x="15" y="48" width="90" height="10" rx="2" fill="#7A5E49"/>
+  <rect x="15" y="61" width="90" height="10" rx="2" fill="#6B4F3A"/>
+  <rect x="15" y="74" width="90" height="10" rx="2" fill="#7A5E49"/>
+  <!-- Multi-tone streaks -->
+  <line x1="20" y1="38" x2="60" y2="38" stroke="#5C4230" stroke-width="0.7" opacity="0.3"/>
+  <line x1="40" y1="51" x2="100" y2="51" stroke="#6D5140" stroke-width="0.7" opacity="0.3"/>
+  <line x1="20" y1="64" x2="80" y2="64" stroke="#5C4230" stroke-width="0.7" opacity="0.3"/>
+  <line x1="30" y1="77" x2="100" y2="77" stroke="#6D5140" stroke-width="0.7" opacity="0.3"/>
+</svg>

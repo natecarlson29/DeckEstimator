@@ -8,21 +8,42 @@
   },
   "emailRecipient": "quotes@acmedecks.com",
   "materials": [
-    { "id": "composite-trex", "label": "Trex Composite", "category": "composite" },
-    { "id": "composite-timbertech", "label": "TimberTech Composite", "category": "composite" },
-    { "id": "pressure-treated", "label": "Pressure-Treated Pine", "category": "wood" },
-    { "id": "cedar", "label": "Western Red Cedar", "category": "wood" }
+    { "id": "composite-trex", "label": "Trex Composite", "category": "composite", "image": "/tenants/acme-decks/materials/composite-trex.svg" },
+    { "id": "composite-timbertech", "label": "TimberTech Composite", "category": "composite", "image": "/tenants/acme-decks/materials/composite-timbertech.svg" },
+    { "id": "pressure-treated", "label": "Pressure-Treated Pine", "category": "wood", "image": "/tenants/acme-decks/materials/pressure-treated.svg" },
+    { "id": "cedar", "label": "Western Red Cedar", "category": "wood", "image": "/tenants/acme-decks/materials/cedar.svg" }
   ],
   "railings": [
-    { "id": "aluminum", "label": "Aluminum Balusters" },
-    { "id": "cable", "label": "Cable Railing" },
-    { "id": "glass", "label": "Glass Panels" },
-    { "id": "none", "label": "No Railing" }
+    { "id": "aluminum", "label": "Aluminum Balusters", "image": "/tenants/acme-decks/railings/aluminum.svg" },
+    { "id": "cable", "label": "Cable Railing", "image": "/tenants/acme-decks/railings/cable.svg" },
+    { "id": "glass", "label": "Glass Panels", "image": "/tenants/acme-decks/railings/glass.svg" },
+    { "id": "none", "label": "No Railing", "image": "/tenants/acme-decks/railings/none.svg" }
   ],
   "deckHeights": [
     { "id": "ground", "label": "Ground Level (0-2 ft)" },
     { "id": "low", "label": "Low (2-4 ft)" },
     { "id": "medium", "label": "Medium (4-8 ft)" },
     { "id": "high", "label": "High (8+ ft)" }
-  ]
+  ],
+  "pricing": {
+    "spreadPercent": 20,
+    "materials": {
+      "composite-trex":       { "perSqFt": 38 },
+      "composite-timbertech": { "perSqFt": 34 },
+      "pressure-treated":     { "perSqFt": 18 },
+      "cedar":                { "perSqFt": 24 }
+    },
+    "railings": {
+      "aluminum": { "perLinFt": 55 },
+      "cable":    { "perLinFt": 90 },
+      "glass":    { "perLinFt": 140 },
+      "none":     { "perLinFt": 0 }
+    },
+    "deckHeights": {
+      "ground": { "multiplier": 1.00, "stairsFlat": 800 },
+      "low":    { "multiplier": 1.10, "stairsFlat": 1200 },
+      "medium": { "multiplier": 1.25, "stairsFlat": 1600 },
+      "high":   { "multiplier": 1.45, "stairsFlat": 2200 }
+    }
+  }
 }
