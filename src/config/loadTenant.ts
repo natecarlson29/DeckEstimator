@@ -19,12 +19,8 @@ function applyTheme(theme: TenantConfig['theme']) {
 }
 
 export function loadTenant(): TenantConfig {
-  // Strip the Vite base path (e.g., /DeckEstimator/) before extracting the tenant slug
-  const basePath = import.meta.env.BASE_URL // e.g., "/DeckEstimator/" or "/"
-  const path = window.location.pathname.startsWith(basePath)
-    ? window.location.pathname.slice(basePath.length)
-    : window.location.pathname
-  const slug = path.split('/').filter(Boolean)[0] || 'acme-decks'
+  const params = new URLSearchParams(window.location.search)
+  const slug = params.get('tenant') || 'acme-decks'
 
   const key = `./tenants/${slug}.json`
   const mod = tenantModules[key] as { default: unknown } | undefined
